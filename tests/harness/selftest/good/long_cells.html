@@ -7,7 +7,22 @@ body.dark-theme{background:#1b1e23;color:#ddd} .stderr-content{display:none} .st
 <script>/* the theme's scheme: localStorage.setContrast, '1' for dark (layout.html) */
 try { if (localStorage.setContrast === "1") document.body.classList.add("dark-theme"); } catch (e) {}</script>
 <ul class="qe-toolbar"><li class="btn__contrast" data-tippy-content="Toggle dark mode">contrast</li></ul>
-<main class="qe-page__content"><section class="tex2jax_ignore mathjax_ignore" id="long-cells"><p>A paragraph of lecture text, long enough to measure, with <a href="intro.html">a link</a>.</p></section></main><div class="cell tag_collapse-5"><div class="cell_input"><div class="highlight" style="height:5.5em"><pre>x_0 = 0
+<!-- the crops: a header fixed at the top of the window, outside the content, in a colour no other fixture draws; it lies
+     across the tall cell below at any scroll, and is hidden while each shot is taken, so no crop may hold a pixel of it -->
+<div class="qe-selftest-header" style="position:fixed;top:0;left:0;right:0;height:48px;background:#ff00ff;z-index:10"></div>
+<main class="qe-page__content"><section class="tex2jax_ignore mathjax_ignore" id="long-cells"><p>A paragraph of lecture text, long enough to measure, with <a href="intro.html">a link</a>.</p>
+<!-- the crops: a cell taller than every viewport -->
+<div class="cell docutils container" style="height:1600px;overflow:hidden"><div class="cell_input docutils container"><div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>tall = True</pre></div></div></div></div>
+<!-- a cell timed by %%time: its visible text holds "Wall time:", and its output's does, so neither is cropped -->
+<div class="cell docutils container" style="height:120px;overflow:hidden"><div class="cell_input docutils container"><div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>%%time
+x = 1</pre></div></div></div>
+<div class="cell_output docutils container" style="height:60px;overflow:hidden"><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>CPU times: user 2 ms, sys: 1 ms, total: 3 ms
+Wall time: 4 ms</pre></div></div></div></div>
+<!-- a cell with no input, whose output fills it: two elements on one box (code-cell and cell-output), a crop each -->
+<div class="cell tag_remove-input docutils container"><div class="cell_output docutils container"><div class="output text_plain" style="height:60px;background:#888888"></div></div></div>
+<!-- a solution drawn as a dropdown: solution and solution-dropdown select the one element, cropped once, under
+     solution, the first of the two in the table's order -->
+<div class="solution dropdown admonition" id="selftest-sol-2" style="height:48px;overflow:hidden"><p class="admonition-title">Solution to Exercise 2</p></div></section></main><div class="cell tag_collapse-5"><div class="cell_input"><div class="highlight" style="height:5.5em"><pre>x_0 = 0
 x_1 = 1
 x_2 = 2
 x_3 = 3
