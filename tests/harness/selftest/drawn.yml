@@ -5,11 +5,13 @@
 # the fixtures:
 #   code-cell           good code_cells, four cells, all shown (the first numbers its lines and is wider inside than
 #                       its box, the fourth is folded whole); bad code_cells, one, on a page with no body text; good
-#                       long_cells, three: one taller than every viewport under a fixed header, one timed by %%time
-#                       (not cropped), and one with no input, whose output fills it; build_info, one (not cropped)
+#                       long_cells, four: one taller than every viewport under the chrome (a fixed header, a sticky bar,
+#                       a bar fixed inside the content), one timed by %%time (not cropped), one with no input, whose
+#                       output fills it, and one whose output a cap clips; build_info, one (not cropped)
 #   cell-output         good code_cells, an output inside hide-output's closed toggle (drawn, not shown) and a third
 #                       cell's output, with no text (drawn 2, shown 1: its metrics row is n 2); good long_cells, the
-#                       timed cell's (not cropped) and the one that fills its cell (the same box, a crop of its own)
+#                       timed cell's (not cropped), the one that fills its cell (the same box, a crop of its own), and
+#                       the capped one (a 300 px box, cropped to the 100 px its cap shows)
 #   tag-hide-cell       good code_cells, the fourth cell's fold, keyed by the code it hides
 #   solution            good typography, one beside an exercise, on a translucent background, keyed by its label;
 #                       bad typography, one hidden by a style: drawn 1, shown 0; good long_cells, a dropdown
