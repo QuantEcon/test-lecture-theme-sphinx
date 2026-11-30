@@ -4,7 +4,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import YAML from "yaml";
-import { SiteFault, press, settleBase, oneLine, said, sleep } from "./lib/util.mjs";
+import { SiteFault, press, readyWithin, settleBase, oneLine, said, sleep } from "./lib/util.mjs";
 import { MARKER_NAMES, errorMarkers } from "./lib/markers.mjs";
 import * as B from "./lib/behave.mjs";
 import { LABEL_IDS } from "./lib/labels.mjs";
@@ -310,9 +310,11 @@ export default {
     return { ok: dark === (scheme === "dark"), detail: `body.dark-theme is ${dark ? "set" : "not set"}` };
   },
 
+  // MathJax typesets in the browser: its startup promise, waited for 30 s at most (in the page), so a MathJax that never
+  // finishes starting never holds the reading
   async settle(page) {
     await settleBase(page);
-    await page.evaluate(() => (window.MathJax?.startup?.promise ?? Promise.resolve()).then(() => true)).catch(() => {});
+    await readyWithin(page, () => window.MathJax?.startup?.promise ?? Promise.resolve(), 30_000);
   },
 
   markerNames: MARKER_NAMES,
