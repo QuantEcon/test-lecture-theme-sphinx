@@ -1,22 +1,31 @@
-# The self-test's drawn table: the format of ../drawn.yml, with eleven of its entries. Nine carry this site's real
+# The self-test's drawn table: the format of ../drawn.yml, with twelve of its entries. Ten carry this site's real
 # selector, so the fixtures in good/ and bad/ are counted, and measured, as the real pages are; `math-inline` is null,
 # as it is there, so the self-test sees a family that writes no rows; and `figure` is given a selector the browser
 # cannot parse, so its count is never taken: empty on every page, no metrics, and run.mjs exits 1. Between them, on
 # the fixtures:
 #   code-cell           good code_cells, four cells, all shown (the first numbers its lines and is wider inside than
-#                       its box, the fourth is folded whole); bad code_cells, one, on a page with no body text
+#                       its box, the fourth is folded whole); bad code_cells, one, on a page with no body text; good
+#                       long_cells, four: one taller than every viewport under the chrome (a fixed header, a sticky bar,
+#                       a bar fixed inside the content), one timed by %%time (not cropped), one with no input, whose
+#                       output fills it, and one whose output a cap clips; build_info, one (not cropped)
 #   cell-output         good code_cells, an output inside hide-output's closed toggle (drawn, not shown) and a third
-#                       cell's output, with no text (drawn 2, shown 1: its metrics row is n 2)
+#                       cell's output, with no text (drawn 2, shown 1: its metrics row is n 2); good long_cells, the
+#                       timed cell's (not cropped), the one that fills its cell (the same box, a crop of its own), and
+#                       the capped one (a 300 px box, cropped to the 100 px its cap shows)
 #   tag-hide-cell       good code_cells, the fourth cell's fold, keyed by the code it hides
 #   solution            good typography, one beside an exercise, on a translucent background, keyed by its label;
-#                       bad typography, one hidden by a style: drawn 1, shown 0
+#                       bad typography, one hidden by a style: drawn 1, shown 0; good long_cells, a dropdown
+#   solution-dropdown   good long_cells, the dropdown solution's own element: one crop, under solution, which both
+#                       families' rows name
 #   cite-parenthetical  {select, text}: good typography, the text filter keeps the bracketed citation (inside the
 #                       solution) and drops the narrative one; it has no key, so it pairs by n
 #   math-display        good math, two displays drawn as MathJax's glyphs, keyed by their TeX
-#   heading-h1          the page titles of good intro, typography and code_cells and bad code_cells
+#   heading-h1          the page titles of good intro, typography and code_cells and bad code_cells, and build_info's
+#                       on both (not cropped)
 #   heading-h2          good typography, a heading whose two styles tie, and one with inline maths
 #   table               none on the fixtures: run.mjs's forced-fault run adds a bordered one
-# Every page where nothing matches is a row of 0; bad's missing page (long_cells) and its intro in dark, whose
+# None of build_info's surfaces is cropped, nor a surface whose visible text holds "Wall time:". Every page where
+# nothing matches is a row of 0; bad's missing page (long_cells) and its intro in dark, whose
 # scheme does not take effect, are empty. The counts are compared with expected-<site>-counts.csv, and the metrics
 # of every surface shown with expected-<site>-metrics.csv. The labels a key may take are selftest/labels.yml's.
 source:
@@ -33,6 +42,8 @@ families:
     selector: "main div.cell.tag_hide-cell > details.above-input"
   - id: solution
     selector: "main div.admonition.solution"
+  - id: solution-dropdown
+    selector: "main div.admonition.solution.dropdown"
   - id: cite-parenthetical
     selector:
       select: "main span.bibtex-citation"
