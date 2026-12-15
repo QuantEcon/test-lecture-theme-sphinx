@@ -23,7 +23,7 @@
 source:
   repository: QuantEcon/project-theme-parity
   path: bin/drawn.yml
-  commit: 7f2bc1005722cd86ef2907dcd8d3971611787b03
+  commit: 383ec2c4d39644069298bd51e2a3d86fd2100d07
   side: sphinx
 families:
   - id: code-cell
@@ -44,7 +44,7 @@ families:
     selector: null
     why: invisible
   - id: tag-collapse-20
-    selector: "main div.cell.tag_collapse-20 .collapse-toggle-bar"
+    selector: "main div.cell.tag_collapse-20 div.cell_input"
   - id: tag-no-execute
     selector: null
     why: invisible

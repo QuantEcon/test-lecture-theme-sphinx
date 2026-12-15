@@ -23,7 +23,7 @@
 source:
   repository: QuantEcon/project-theme-parity
   path: bin/site-features.yml
-  commit: 15afadb44dee2bc4d7d848ffe0531575d4e6228c
+  commit: c3e5639e8fdb1676426fac81d0a3538e649daf95
   side: sphinx
 features:
   - id: launch
@@ -43,7 +43,7 @@ features:
     page: code_cells
     viewport: desktop
     locator: 'li[data-tippy-content="Download PDF"]'
-    behaviour: "activate the control; Sphinx's opens a print dialog, mystmd's menu lists the PDF and its file answers 200"
+    behaviour: "activate the control; a print dialog opens"
   - id: fullscreen
     name: "Full-screen control"
     page: typography
